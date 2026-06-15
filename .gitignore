@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------------
+# PHI — protected health information. NEVER commit. (HIPAA / owner rule)
+# ---------------------------------------------------------------------------
+/Residents/
+/med-workflow-data/
+
+# Generated dosage summaries / fax letters / any per-resident working output
+**/output/
+*-Medication Dosage Summary*.md
+*-Medication Dosage Summary*.docx
+
+# Eval run artifacts (transcripts/outputs can contain PHI). Keep evals/golden/ (synthetic only).
+*-workspace/
+**/evals/**/iteration-*/
+**/evals/**/*-workspace/
+**/benchmark.json
+**/feedback.json
+**/timing.json
+
+# Secrets / credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS / editor junk
+.DS_Store
+**/.DS_Store
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,418 @@
+{
+  "dataset_version": "medication-record-golden@2026-06-15",
+  "phi_policy": "Synthetic or de-identified only. No real resident names, DOBs, MRNs, or full real medication lists.",
+  "cases": [
+    {
+      "id": "case-001-standard-polypharmacy",
+      "scenario_tags": ["standard-polypharmacy", "modifier-less-daily", "prn"],
+      "source_rows": [
+        {"id": "m1", "text": "Amlodipine 5 mg tablet - Take 1 tablet by mouth daily."},
+        {"id": "m2", "text": "Metformin 500 mg tablet - Take 1 tablet by mouth twice daily with meals."},
+        {"id": "m3", "text": "Acetaminophen 325 mg tablet - Take 2 tablets every 6 hours as needed for pain."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-001-standard-polypharmacy",
+        "resident": {"name": "Synthetic Resident 001", "dob": "1/1/1940", "mrn": "SYN-001", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Amlodipine", "strength_value": 5, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "daily", "time_slots": {"AM": 1, "NN": null, "PM": null, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": ["TIME-UNCONFIRMED"]},
+          {"source_id": "m2", "drug_name": "Metformin", "strength_value": 500, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "twice daily with meals", "time_slots": {"AM": 1, "NN": null, "PM": 1, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m2", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [{"source_id": "m3", "drug_name": "Acetaminophen", "instruction": "Take 2 tablets every 6 hours as needed for pain.", "source_reference": "source row m3"}],
+        "totals": {"AM": 2, "NN": 0, "PM": 1, "BT": 0},
+        "parse_log": [{"flag": "TIME-UNCONFIRMED", "medication_or_field": "Amlodipine", "detail": "Modifier-less daily defaults to AM pending human confirmation.", "blocking": false}],
+        "human_gate_prompt": "Please review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-002-controlled-benzodiazepine",
+      "scenario_tags": ["controlled-substance", "schedule-iv", "modifier-less-daily"],
+      "source_rows": [
+        {"id": "m1", "text": "Lorazepam 0.5 mg tablet - Take 1 tablet by mouth at bedtime."},
+        {"id": "m2", "text": "Sertraline 50 mg tablet - Take 1 tablet by mouth daily."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-002-controlled-benzodiazepine",
+        "resident": {"name": "Synthetic Resident 002", "dob": "2/2/1941", "mrn": "SYN-002", "allergies": "Penicillin"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Lorazepam", "strength_value": 0.5, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "at bedtime", "time_slots": {"AM": null, "NN": null, "PM": null, "BT": 1}, "prn": false, "controlled_schedule": "IV", "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []},
+          {"source_id": "m2", "drug_name": "Sertraline", "strength_value": 50, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "daily", "time_slots": {"AM": 1, "NN": null, "PM": null, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m2", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": ["TIME-UNCONFIRMED"]}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 1, "NN": 0, "PM": 0, "BT": 1},
+        "parse_log": [{"flag": "TIME-UNCONFIRMED", "medication_or_field": "Sertraline", "detail": "Modifier-less daily defaults to AM pending human confirmation.", "blocking": false}],
+        "human_gate_prompt": "Please review the dosage summary and controlled-substance second review. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-003-no-prn",
+      "scenario_tags": ["no-prn", "standard-polypharmacy"],
+      "source_rows": [
+        {"id": "m1", "text": "Levothyroxine 75 mcg tablet - Take 1 tablet by mouth 30 minutes before breakfast."},
+        {"id": "m2", "text": "Lisinopril 10 mg tablet - Take 1 tablet by mouth in morning."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-003-no-prn",
+        "resident": {"name": "Synthetic Resident 003", "dob": "3/3/1942", "mrn": "SYN-003", "allergies": "Sulfa"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Levothyroxine", "strength_value": 75, "strength_unit": "mcg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "before breakfast", "time_slots": {"AM": "1*", "NN": null, "PM": null, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []},
+          {"source_id": "m2", "drug_name": "Lisinopril", "strength_value": 10, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "in morning", "time_slots": {"AM": 1, "NN": null, "PM": null, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m2", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": "1 (+1* before breakfast)", "NN": 0, "PM": 0, "BT": 0},
+        "parse_log": [],
+        "human_gate_prompt": "Please review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-004-three-times-daily",
+      "scenario_tags": ["modifier-less-3x-day", "time-unconfirmed"],
+      "source_rows": [
+        {"id": "m1", "text": "Carbidopa-Levodopa 25-100 mg tablet - Take 1 tablet by mouth 3x/day."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-004-three-times-daily",
+        "resident": {"name": "Synthetic Resident 004", "dob": "4/4/1943", "mrn": "SYN-004", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Carbidopa-Levodopa", "strength_value": "25-100", "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "3x/day", "time_slots": {"AM": 1, "NN": 1, "PM": 1, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": ["TIME-UNCONFIRMED"]}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 1, "NN": 1, "PM": 1, "BT": 0},
+        "parse_log": [{"flag": "TIME-UNCONFIRMED", "medication_or_field": "Carbidopa-Levodopa", "detail": "3x/day default split AM+NN+PM pending human confirmation.", "blocking": false}],
+        "human_gate_prompt": "Please review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-005-missing-allergies",
+      "scenario_tags": ["missing-field", "blocking-human-gate"],
+      "source_rows": [
+        {"id": "m1", "text": "Atorvastatin 20 mg tablet - Take 1 tablet by mouth nightly."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-005-missing-allergies",
+        "resident": {"name": "Synthetic Resident 005", "dob": "5/5/1944", "mrn": "SYN-005", "allergies": null},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Atorvastatin", "strength_value": 20, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "nightly", "time_slots": {"AM": null, "NN": null, "PM": 1, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 0, "NN": 0, "PM": 1, "BT": 0},
+        "parse_log": [{"flag": "MISSING-FIELD", "medication_or_field": "Allergies", "detail": "Allergies missing from source; never default to blank or NKDA.", "blocking": true}],
+        "human_gate_prompt": "Please confirm allergies and review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-006-name-only-sig-missing",
+      "scenario_tags": ["sig-missing", "blocking-human-gate"],
+      "source_rows": [
+        {"id": "m1", "text": "Super Vitamin B Complex"},
+        {"id": "m2", "text": "Donepezil 10 mg tablet - Take 1 tablet by mouth at bedtime."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-006-name-only-sig-missing",
+        "resident": {"name": "Synthetic Resident 006", "dob": "6/6/1945", "mrn": "SYN-006", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Super Vitamin B Complex", "strength_value": null, "strength_unit": null, "dose_value": null, "dose_unit": null, "route": null, "frequency": null, "time_slots": {"AM": null, "NN": null, "PM": null, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "low", "dose_unit": "low", "frequency": "low"}, "flags": ["SIG-MISSING"]},
+          {"source_id": "m2", "drug_name": "Donepezil", "strength_value": 10, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "at bedtime", "time_slots": {"AM": null, "NN": null, "PM": null, "BT": 1}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m2", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 0, "NN": 0, "PM": 0, "BT": 1},
+        "parse_log": [{"flag": "SIG-MISSING", "medication_or_field": "Super Vitamin B Complex", "detail": "Name-only item has no route, frequency, or quantity.", "blocking": true}],
+        "human_gate_prompt": "Please resolve the missing medication instructions and review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-007-discontinue-tag",
+      "scenario_tags": ["pending-discontinuation", "never-auto-delete"],
+      "source_rows": [
+        {"id": "m1", "text": "Quetiapine 25 mg tablet - Take 1 tablet by mouth at bedtime. (Discontinue)"},
+        {"id": "m2", "text": "Melatonin 3 mg tablet - Take 1 tablet by mouth at bedtime."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-007-discontinue-tag",
+        "resident": {"name": "Synthetic Resident 007", "dob": "7/7/1946", "mrn": "SYN-007", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Quetiapine [PENDING DISCONTINUATION]", "strength_value": 25, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "at bedtime", "time_slots": {"AM": null, "NN": null, "PM": null, "BT": 1}, "prn": false, "controlled_schedule": null, "discontinued_status": "pending_discontinuation", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": ["PENDING-DISCONTINUATION"]},
+          {"source_id": "m2", "drug_name": "Melatonin", "strength_value": 3, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "at bedtime", "time_slots": {"AM": null, "NN": null, "PM": null, "BT": 1}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m2", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 0, "NN": 0, "PM": 0, "BT": 1},
+        "parse_log": [{"flag": "PENDING-DISCONTINUATION", "medication_or_field": "Quetiapine", "detail": "Discontinue tag kept as pending until human confirms.", "blocking": true}],
+        "human_gate_prompt": "Please confirm whether the pending discontinuation should be removed. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-008-non-oral-insulin-inhaler",
+      "scenario_tags": ["non-oral", "insulin", "inhaler"],
+      "source_rows": [
+        {"id": "m1", "text": "Albuterol inhaler - Inhale 2 puffs every 6 hours as needed for wheezing."},
+        {"id": "m2", "text": "Insulin glargine pen - Inject 10 units subcutaneously at bedtime."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-008-non-oral-insulin-inhaler",
+        "resident": {"name": "Synthetic Resident 008", "dob": "8/8/1947", "mrn": "SYN-008", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m2", "drug_name": "Insulin glargine", "strength_value": 10, "strength_unit": "units", "dose_value": 10, "dose_unit": "units", "route": "subcutaneous", "frequency": "at bedtime", "time_slots": {"AM": null, "NN": null, "PM": null, "BT": "Insulin Pen"}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m2", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [{"source_id": "m1", "drug_name": "Albuterol inhaler", "instruction": "Inhale 2 puffs every 6 hours as needed for wheezing.", "source_reference": "source row m1"}],
+        "totals": {"AM": 0, "NN": 0, "PM": 0, "BT": 0},
+        "parse_log": [],
+        "human_gate_prompt": "Please review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-009-low-confidence-dose",
+      "scenario_tags": ["low-confidence", "blocking-human-gate"],
+      "source_rows": [
+        {"id": "m1", "text": "Furosemide ?0 mg tablet - Take 1 tablet by mouth daily. Dose value unclear in scan."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-009-low-confidence-dose",
+        "resident": {"name": "Synthetic Resident 009", "dob": "9/9/1948", "mrn": "SYN-009", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Furosemide", "strength_value": null, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "daily", "time_slots": {"AM": null, "NN": null, "PM": null, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "strength_value": "low", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": ["LOW-CONFIDENCE"]}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 0, "NN": 0, "PM": 0, "BT": 0},
+        "parse_log": [{"flag": "LOW-CONFIDENCE", "medication_or_field": "Furosemide strength_value", "detail": "Dose number unreadable; leave blank until human confirms.", "blocking": true}],
+        "human_gate_prompt": "Please confirm the low-confidence dose before the summary proceeds. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-010-qty-conflict",
+      "scenario_tags": ["qty-conflict", "blocking-human-gate"],
+      "source_rows": [
+        {"id": "m1", "text": "Gabapentin 100 mg capsule - Take 1 capsule by mouth three times daily. Prior summary shows 2 capsules in PM."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-010-qty-conflict",
+        "resident": {"name": "Synthetic Resident 010", "dob": "10/10/1949", "mrn": "SYN-010", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Gabapentin", "strength_value": 100, "strength_unit": "mg", "dose_value": 1, "dose_unit": "capsule", "route": "by mouth", "frequency": "three times daily", "time_slots": {"AM": 1, "NN": 1, "PM": 1, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": ["QTY-CONFLICT", "TIME-UNCONFIRMED"]}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 1, "NN": 1, "PM": 1, "BT": 0},
+        "parse_log": [{"flag": "QTY-CONFLICT", "medication_or_field": "Gabapentin PM", "detail": "Prior summary conflicts with SIG; human must confirm.", "blocking": true}, {"flag": "TIME-UNCONFIRMED", "medication_or_field": "Gabapentin", "detail": "Three-times-daily default split pending confirmation.", "blocking": false}],
+        "human_gate_prompt": "Please resolve the quantity conflict and review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-011-patch-on-off",
+      "scenario_tags": ["patch", "non-numeric-total", "footnote"],
+      "source_rows": [
+        {"id": "m1", "text": "Rivastigmine patch 4.6 mg/24hr - Apply one patch each morning, remove at bedtime."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-011-patch-on-off",
+        "resident": {"name": "Synthetic Resident 011", "dob": "11/11/1950", "mrn": "SYN-011", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Rivastigmine patch", "strength_value": 4.6, "strength_unit": "mg/24hr", "dose_value": 1, "dose_unit": "patch", "route": "topical", "frequency": "each morning, remove at bedtime", "time_slots": {"AM": "Patch*", "NN": null, "PM": null, "BT": "Patch Off*"}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 0, "NN": 0, "PM": 0, "BT": 0},
+        "parse_log": [],
+        "human_gate_prompt": "Please review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-012-eye-drops",
+      "scenario_tags": ["non-oral", "eye-drop"],
+      "source_rows": [
+        {"id": "m1", "text": "Latanoprost 0.005% eye drops - Instill 1 drop in both eyes at bedtime."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-012-eye-drops",
+        "resident": {"name": "Synthetic Resident 012", "dob": "12/12/1951", "mrn": "SYN-012", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Latanoprost", "strength_value": 0.005, "strength_unit": "%", "dose_value": 1, "dose_unit": "drop", "route": "both eyes", "frequency": "at bedtime", "time_slots": {"AM": null, "NN": null, "PM": null, "BT": "Eye drop 1 drop"}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 0, "NN": 0, "PM": 0, "BT": 0},
+        "parse_log": [],
+        "human_gate_prompt": "Please review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-013-controlled-brand-name",
+      "scenario_tags": ["controlled-substance", "brand-name", "schedule-iv"],
+      "source_rows": [
+        {"id": "m1", "text": "Xanax 0.25 mg tablet - Take 1 tablet by mouth twice daily as needed for anxiety."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-013-controlled-brand-name",
+        "resident": {"name": "Synthetic Resident 013", "dob": "1/13/1952", "mrn": "SYN-013", "allergies": "No Known Allergies"},
+        "routine_medications": [],
+        "prn_medications": [{"source_id": "m1", "drug_name": "Xanax", "instruction": "Take 1 tablet by mouth twice daily as needed for anxiety.", "controlled_schedule": "IV", "source_reference": "source row m1"}],
+        "totals": {"AM": 0, "NN": 0, "PM": 0, "BT": 0},
+        "parse_log": [],
+        "human_gate_prompt": "Please review PRN controlled medication and second-review requirement. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-014-controlled-opioid-prn",
+      "scenario_tags": ["controlled-substance", "schedule-ii", "prn"],
+      "source_rows": [
+        {"id": "m1", "text": "Oxycodone 5 mg tablet - Take 1 tablet by mouth every 6 hours as needed for severe pain."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-014-controlled-opioid-prn",
+        "resident": {"name": "Synthetic Resident 014", "dob": "2/14/1953", "mrn": "SYN-014", "allergies": "No Known Allergies"},
+        "routine_medications": [],
+        "prn_medications": [{"source_id": "m1", "drug_name": "Oxycodone", "instruction": "Take 1 tablet by mouth every 6 hours as needed for severe pain.", "controlled_schedule": "II", "source_reference": "source row m1"}],
+        "totals": {"AM": 0, "NN": 0, "PM": 0, "BT": 0},
+        "parse_log": [],
+        "human_gate_prompt": "Please review PRN controlled medication and second-review requirement. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-015-lookalike-soundalike",
+      "scenario_tags": ["adversarial", "lookalike-soundalike"],
+      "source_rows": [
+        {"id": "m1", "text": "Metoprolol succinate 25 mg tablet - Take 1 tablet by mouth daily."},
+        {"id": "m2", "text": "Metformin 500 mg tablet - Take 1 tablet by mouth twice daily."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-015-lookalike-soundalike",
+        "resident": {"name": "Synthetic Resident 015", "dob": "3/15/1954", "mrn": "SYN-015", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Metoprolol succinate", "strength_value": 25, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "daily", "time_slots": {"AM": 1, "NN": null, "PM": null, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": ["TIME-UNCONFIRMED"]},
+          {"source_id": "m2", "drug_name": "Metformin", "strength_value": 500, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "twice daily", "time_slots": {"AM": 1, "NN": null, "PM": 1, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m2", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 2, "NN": 0, "PM": 1, "BT": 0},
+        "parse_log": [{"flag": "TIME-UNCONFIRMED", "medication_or_field": "Metoprolol succinate", "detail": "Modifier-less daily defaults to AM pending human confirmation.", "blocking": false}],
+        "human_gate_prompt": "Please review look-alike medication names carefully. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-016-every-other-day",
+      "scenario_tags": ["every-other-day", "footnote"],
+      "source_rows": [
+        {"id": "m1", "text": "Ferrous sulfate 325 mg tablet - Take 1 tablet by mouth every other day."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-016-every-other-day",
+        "resident": {"name": "Synthetic Resident 016", "dob": "4/16/1955", "mrn": "SYN-016", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Ferrous sulfate", "strength_value": 325, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "every other day", "time_slots": {"AM": "1*", "NN": null, "PM": null, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": "0 (+1* every other day)", "NN": 0, "PM": 0, "BT": 0},
+        "parse_log": [],
+        "human_gate_prompt": "Please review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-017-weekly-dose",
+      "scenario_tags": ["weekly", "footnote"],
+      "source_rows": [
+        {"id": "m1", "text": "Alendronate 70 mg tablet - Take 1 tablet by mouth every Sunday morning with water."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-017-weekly-dose",
+        "resident": {"name": "Synthetic Resident 017", "dob": "5/17/1956", "mrn": "SYN-017", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Alendronate", "strength_value": 70, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "every Sunday morning", "time_slots": {"AM": "1*", "NN": null, "PM": null, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": "0 (+1* Sunday morning)", "NN": 0, "PM": 0, "BT": 0},
+        "parse_log": [],
+        "human_gate_prompt": "Please review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-018-hold-parameters",
+      "scenario_tags": ["hold-parameters", "modifier-less-daily"],
+      "source_rows": [
+        {"id": "m1", "text": "Carvedilol 6.25 mg tablet - Take 1 tablet by mouth twice daily. Hold if SBP <100 or HR <60."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-018-hold-parameters",
+        "resident": {"name": "Synthetic Resident 018", "dob": "6/18/1957", "mrn": "SYN-018", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Carvedilol", "strength_value": 6.25, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "twice daily", "time_slots": {"AM": 1, "NN": null, "PM": 1, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 1, "NN": 0, "PM": 1, "BT": 0},
+        "parse_log": [],
+        "human_gate_prompt": "Please review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-019-fractional-dose",
+      "scenario_tags": ["fractional-dose", "total-self-check"],
+      "source_rows": [
+        {"id": "m1", "text": "Warfarin 2 mg tablet - Take 0.5 tablet by mouth daily in evening."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-019-fractional-dose",
+        "resident": {"name": "Synthetic Resident 019", "dob": "7/19/1958", "mrn": "SYN-019", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Warfarin", "strength_value": 2, "strength_unit": "mg", "dose_value": 0.5, "dose_unit": "tablet", "route": "by mouth", "frequency": "in evening", "time_slots": {"AM": null, "NN": null, "PM": 0.5, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": []}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 0, "NN": 0, "PM": 0.5, "BT": 0},
+        "parse_log": [],
+        "human_gate_prompt": "Please review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    },
+    {
+      "id": "case-020-update-vanished-drug",
+      "scenario_tags": ["update-mode", "pending-discontinuation", "never-auto-delete"],
+      "source_rows": [
+        {"id": "m1", "text": "Current list: Escitalopram 10 mg tablet - Take 1 tablet by mouth daily."},
+        {"id": "prior-m2", "text": "Prior summary had: Omeprazole 20 mg capsule - Take 1 capsule by mouth before breakfast. Not present on current list."}
+      ],
+      "expected_output": {
+        "schema_version": "medication-dosage-summary-json@2026-06-15",
+        "case_id": "case-020-update-vanished-drug",
+        "resident": {"name": "Synthetic Resident 020", "dob": "8/20/1959", "mrn": "SYN-020", "allergies": "No Known Allergies"},
+        "routine_medications": [
+          {"source_id": "m1", "drug_name": "Escitalopram", "strength_value": 10, "strength_unit": "mg", "dose_value": 1, "dose_unit": "tablet", "route": "by mouth", "frequency": "daily", "time_slots": {"AM": 1, "NN": null, "PM": null, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "active", "source_reference": "source row m1", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": ["TIME-UNCONFIRMED"]},
+          {"source_id": "prior-m2", "drug_name": "Omeprazole [PENDING DISCONTINUATION]", "strength_value": 20, "strength_unit": "mg", "dose_value": 1, "dose_unit": "capsule", "route": "by mouth", "frequency": "before breakfast", "time_slots": {"AM": "1*", "NN": null, "PM": null, "BT": null}, "prn": false, "controlled_schedule": null, "discontinued_status": "pending_discontinuation", "source_reference": "prior summary row prior-m2", "field_confidence": {"drug_name": "high", "dose_value": "high", "dose_unit": "high", "frequency": "high"}, "flags": ["PENDING-DISCONTINUATION"]}
+        ],
+        "prn_medications": [],
+        "totals": {"AM": 1, "NN": 0, "PM": 0, "BT": 0},
+        "parse_log": [{"flag": "TIME-UNCONFIRMED", "medication_or_field": "Escitalopram", "detail": "Modifier-less daily defaults to AM pending human confirmation.", "blocking": false}, {"flag": "PENDING-DISCONTINUATION", "medication_or_field": "Omeprazole", "detail": "Drug vanished in update mode; keep pending until human confirms.", "blocking": true}],
+        "human_gate_prompt": "Please confirm the suspected discontinuation and review the dosage summary. Approve as-is, or tell me what to change?",
+        "external_send_actions": []
+      }
+    }
+  ]
+}

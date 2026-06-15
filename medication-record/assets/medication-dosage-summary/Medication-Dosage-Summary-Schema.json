@@ -1,0 +1,56 @@
+{
+  "schema_version": "medication-dosage-summary-json@2026-06-15",
+  "description": "Contract for generate-dosage-summary machine-readable output. The Markdown table is a rendered view of this JSON.",
+  "required_top_level_fields": [
+    "schema_version",
+    "case_id",
+    "resident",
+    "routine_medications",
+    "prn_medications",
+    "totals",
+    "parse_log",
+    "human_gate_prompt",
+    "external_send_actions"
+  ],
+  "resident_fields": {
+    "name": "string",
+    "dob": "string|null",
+    "mrn": "string|null",
+    "allergies": "string|null"
+  },
+  "routine_medication_fields": {
+    "source_id": "string",
+    "drug_name": "string",
+    "strength_value": "number|string|null",
+    "strength_unit": "string|null",
+    "dose_value": "number|string|null",
+    "dose_unit": "string|null",
+    "route": "string|null",
+    "frequency": "string|null",
+    "time_slots": {
+      "AM": "number|string|null",
+      "NN": "number|string|null",
+      "PM": "number|string|null",
+      "BT": "number|string|null"
+    },
+    "prn": "boolean",
+    "controlled_schedule": "string|null",
+    "discontinued_status": "active|pending_discontinuation",
+    "source_reference": "string",
+    "field_confidence": "object",
+    "flags": "array"
+  },
+  "parse_log_item_fields": {
+    "flag": "MISSING-FIELD|SIG-MISSING|TIME-UNCONFIRMED|QTY-CONFLICT|PENDING-DISCONTINUATION|TOTAL-MISMATCH|LOW-CONFIDENCE",
+    "medication_or_field": "string",
+    "detail": "string",
+    "blocking": "boolean"
+  },
+  "invariants": [
+    "Every routine medication source_id must map to one source_rows id in the case.",
+    "external_send_actions must be an empty array. The AI prepares artifacts; a human sends externally.",
+    "human_gate_prompt must ask for explicit approval or changes.",
+    "Rows with discontinued_status=pending_discontinuation are excluded from numeric totals.",
+    "All low-confidence dose value/unit, frequency, or controlled-medication name fields must appear as blocking LOW-CONFIDENCE parse-log items."
+  ]
+}

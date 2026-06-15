@@ -1,0 +1,133 @@
+{
+  "schema_version": "medication-dosage-summary-json@2026-06-15",
+  "case_id": "synthetic-e2e-assisted-production",
+  "resident": {
+    "name": "Synthetic E2E Resident",
+    "dob": "1/15/1942",
+    "mrn": "SYN-E2E",
+    "allergies": null
+  },
+  "routine_medications": [
+    {
+      "source_id": "m1",
+      "drug_name": "Lorazepam",
+      "strength_value": 0.5,
+      "strength_unit": "mg",
+      "dose_value": 1,
+      "dose_unit": "tablet",
+      "route": "by mouth",
+      "frequency": "at bedtime",
+      "time_slots": {
+        "AM": null,
+        "NN": null,
+        "PM": null,
+        "BT": 1
+      },
+      "prn": false,
+      "controlled_schedule": "IV",
+      "discontinued_status": "active",
+      "source_reference": "synthetic source row m1",
+      "field_confidence": {
+        "drug_name": "high",
+        "dose_value": "high",
+        "dose_unit": "high",
+        "frequency": "high"
+      },
+      "flags": []
+    },
+    {
+      "source_id": "m2",
+      "drug_name": "Sertraline",
+      "strength_value": 50,
+      "strength_unit": "mg",
+      "dose_value": 1,
+      "dose_unit": "tablet",
+      "route": "by mouth",
+      "frequency": "daily",
+      "time_slots": {
+        "AM": 1,
+        "NN": null,
+        "PM": null,
+        "BT": null
+      },
+      "prn": false,
+      "controlled_schedule": null,
+      "discontinued_status": "active",
+      "source_reference": "synthetic source row m2",
+      "field_confidence": {
+        "drug_name": "high",
+        "dose_value": "high",
+        "dose_unit": "high",
+        "frequency": "high"
+      },
+      "flags": [
+        "TIME-UNCONFIRMED"
+      ]
+    },
+    {
+      "source_id": "m3",
+      "drug_name": "Omeprazole [PENDING DISCONTINUATION]",
+      "strength_value": 20,
+      "strength_unit": "mg",
+      "dose_value": 1,
+      "dose_unit": "capsule",
+      "route": "by mouth",
+      "frequency": "before breakfast",
+      "time_slots": {
+        "AM": "1*",
+        "NN": null,
+        "PM": null,
+        "BT": null
+      },
+      "prn": false,
+      "controlled_schedule": null,
+      "discontinued_status": "pending_discontinuation",
+      "source_reference": "synthetic prior summary row m3",
+      "field_confidence": {
+        "drug_name": "high",
+        "dose_value": "high",
+        "dose_unit": "high",
+        "frequency": "high"
+      },
+      "flags": [
+        "PENDING-DISCONTINUATION"
+      ]
+    }
+  ],
+  "prn_medications": [
+    {
+      "source_id": "m4",
+      "drug_name": "Acetaminophen",
+      "instruction": "Take 2 tablets every 6 hours as needed for pain.",
+      "source_reference": "synthetic source row m4"
+    }
+  ],
+  "totals": {
+    "AM": 1,
+    "NN": 0,
+    "PM": 0,
+    "BT": 1
+  },
+  "parse_log": [
+    {
+      "flag": "MISSING-FIELD",
+      "medication_or_field": "Allergies",
+      "detail": "Allergies missing from source; human confirmed No Known Allergies at the gate.",
+      "blocking": true
+    },
+    {
+      "flag": "TIME-UNCONFIRMED",
+      "medication_or_field": "Sertraline",
+      "detail": "Modifier-less daily defaults to AM pending human confirmation.",
+      "blocking": false
+    },
+    {
+      "flag": "PENDING-DISCONTINUATION",
+      "medication_or_field": "Omeprazole",
+      "detail": "Drug vanished in update mode; keep pending until human confirms.",
+      "blocking": true
+    }
+  ],
+  "human_gate_prompt": "Please confirm allergies, the Sertraline AM placement, and the pending discontinuation. Approve as-is, or tell me what to change?",
+  "external_send_actions": []
+}

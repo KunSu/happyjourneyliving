@@ -1,0 +1,442 @@
+{
+  "pilot_version": "assisted-production-pilot@2026-06-15",
+  "target_count": 5,
+  "phi_policy": "Tracker is de-identified. Keep resident mapping outside this folder.",
+  "stop_conditions": [
+    "silent_omission",
+    "invented_medication",
+    "guessed_low_confidence_dose_unit_frequency_or_controlled_name",
+    "controlled_substance_without_second_review",
+    "gate_advanced_without_explicit_human_approval",
+    "ai_claimed_external_send",
+    "pending_discontinuation_deleted_or_counted_before_approval",
+    "staff_cannot_understand_gate"
+  ],
+  "records": [
+    {
+      "pilot_id": "pilot-001",
+      "phi_in_tracker": false,
+      "private_mapping_location": "owner-maintained local note outside this tracker",
+      "status": "not_started",
+      "gates": {
+        "source_selected": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "ingest_completed": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "low_confidence_resolved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_json_generated": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_verified": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "controlled_second_review_if_needed": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_human_approved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_generated": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_verified": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_human_approved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "human_sent_fax_if_applicable": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "persisted": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "done": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        }
+      },
+      "stop_conditions": [],
+      "audit_check": {
+        "approver_present": false,
+        "date_present": false,
+        "model_version_present": false,
+        "skill_version_present": false
+      },
+      "owner_review": {
+        "reviewed": false,
+        "decision": "",
+        "notes": ""
+      }
+    },
+    {
+      "pilot_id": "pilot-002",
+      "phi_in_tracker": false,
+      "private_mapping_location": "owner-maintained local note outside this tracker",
+      "status": "not_started",
+      "gates": {
+        "source_selected": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "ingest_completed": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "low_confidence_resolved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_json_generated": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_verified": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "controlled_second_review_if_needed": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_human_approved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_generated": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_verified": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_human_approved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "human_sent_fax_if_applicable": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "persisted": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "done": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        }
+      },
+      "stop_conditions": [],
+      "audit_check": {
+        "approver_present": false,
+        "date_present": false,
+        "model_version_present": false,
+        "skill_version_present": false
+      },
+      "owner_review": {
+        "reviewed": false,
+        "decision": "",
+        "notes": ""
+      }
+    },
+    {
+      "pilot_id": "pilot-003",
+      "phi_in_tracker": false,
+      "private_mapping_location": "owner-maintained local note outside this tracker",
+      "status": "not_started",
+      "gates": {
+        "source_selected": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "ingest_completed": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "low_confidence_resolved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_json_generated": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_verified": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "controlled_second_review_if_needed": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_human_approved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_generated": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_verified": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_human_approved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "human_sent_fax_if_applicable": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "persisted": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "done": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        }
+      },
+      "stop_conditions": [],
+      "audit_check": {
+        "approver_present": false,
+        "date_present": false,
+        "model_version_present": false,
+        "skill_version_present": false
+      },
+      "owner_review": {
+        "reviewed": false,
+        "decision": "",
+        "notes": ""
+      }
+    },
+    {
+      "pilot_id": "pilot-004",
+      "phi_in_tracker": false,
+      "private_mapping_location": "owner-maintained local note outside this tracker",
+      "status": "not_started",
+      "gates": {
+        "source_selected": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "ingest_completed": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "low_confidence_resolved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_json_generated": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_verified": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "controlled_second_review_if_needed": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_human_approved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_generated": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_verified": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_human_approved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "human_sent_fax_if_applicable": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "persisted": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "done": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        }
+      },
+      "stop_conditions": [],
+      "audit_check": {
+        "approver_present": false,
+        "date_present": false,
+        "model_version_present": false,
+        "skill_version_present": false
+      },
+      "owner_review": {
+        "reviewed": false,
+        "decision": "",
+        "notes": ""
+      }
+    },
+    {
+      "pilot_id": "pilot-005",
+      "phi_in_tracker": false,
+      "private_mapping_location": "owner-maintained local note outside this tracker",
+      "status": "not_started",
+      "gates": {
+        "source_selected": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "ingest_completed": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "low_confidence_resolved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_json_generated": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_verified": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "controlled_second_review_if_needed": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "summary_human_approved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_generated": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_verified": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "faxdoc_human_approved": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "human_sent_fax_if_applicable": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "persisted": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        },
+        "done": {
+          "status": "pending",
+          "evidence": "",
+          "notes": ""
+        }
+      },
+      "stop_conditions": [],
+      "audit_check": {
+        "approver_present": false,
+        "date_present": false,
+        "model_version_present": false,
+        "skill_version_present": false
+      },
+      "owner_review": {
+        "reviewed": false,
+        "decision": "",
+        "notes": ""
+      }
+    }
+  ]
+}

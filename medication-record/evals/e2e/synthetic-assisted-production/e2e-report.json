@@ -1,0 +1,30 @@
+{
+  "resident": "Synthetic E2E Resident",
+  "final_state": "DONE",
+  "contains_controlled_substance": true,
+  "contains_missing_allergy_gate": true,
+  "contains_modifier_less_daily": true,
+  "two_tier_gate_demonstrated": true,
+  "external_send_actions": [],
+  "human_sends_fax_state_reached": true,
+  "audit_count": 3,
+  "confirmed_slots": {
+    "sertraline-50-mg": {
+      "medication": "Sertraline 50 mg",
+      "slot": "AM",
+      "confirmed_by": "Care Staff",
+      "date": "2026-06-15",
+      "source_sig": "Take 1 tablet by mouth daily.",
+      "notes": "",
+      "recorded_at": "2026-06-15T04:03:07Z",
+      "history": []
+    }
+  },
+  "evidence_files": [
+    "summary.json",
+    "summary.md",
+    "fax-letter.md",
+    "workflow-data/",
+    "run-log.json"
+  ]
+}

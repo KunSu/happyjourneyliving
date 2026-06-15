@@ -1,0 +1,59 @@
+{
+  "residents": {
+    "Synthetic E2E Resident": {
+      "name": "Synthetic E2E Resident",
+      "dob": "1/15/1942",
+      "mrn": "SYN-E2E",
+      "allergies": "No Known Allergies",
+      "status": "current",
+      "versions": [
+        {
+          "date": "2026-06-15",
+          "file": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/summary.md",
+          "approver": "Care Staff",
+          "diff": "Synthetic E2E summary approved.",
+          "recorded_at": "2026-06-15T04:03:08Z"
+        }
+      ],
+      "correspondence": [
+        {
+          "date": "2026-06-15",
+          "direction": "fax-out",
+          "doctor": "Dr. Synthetic",
+          "summary": "Synthetic doctor review request prepared for human faxing.",
+          "summary_version": "synthetic-e2e",
+          "recorded_at": "2026-06-15T04:03:08Z"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-06-15",
+          "kind": "confirmed_slot",
+          "summary": "Sertraline 50 mg: AM confirmed by Care Staff"
+        },
+        {
+          "date": "2026-06-15",
+          "kind": "version",
+          "summary": "Synthetic E2E summary approved."
+        },
+        {
+          "date": "2026-06-15",
+          "kind": "correspondence",
+          "summary": "fax-out fax Dr. Synthetic: Synthetic doctor review request prepared for human faxing."
+        }
+      ],
+      "confirmed_slots": {
+        "sertraline-50-mg": {
+          "medication": "Sertraline 50 mg",
+          "slot": "AM",
+          "confirmed_by": "Care Staff",
+          "date": "2026-06-15",
+          "source_sig": "Take 1 tablet by mouth daily.",
+          "notes": "",
+          "recorded_at": "2026-06-15T04:03:07Z",
+          "history": []
+        }
+      }
+    }
+  }
+}

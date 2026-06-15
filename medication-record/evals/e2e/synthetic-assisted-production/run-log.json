@@ -1,0 +1,128 @@
+[
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data state set --resident Synthetic E2E Resident --to INGESTED",
+    "returncode": 0,
+    "stdout": "{\n  \"resident\": \"Synthetic E2E Resident\",\n  \"state\": \"INGESTED\",\n  \"from\": \"INTAKE\",\n  \"forced\": false\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data state set --resident Synthetic E2E Resident --to SUMMARY_DRAFT",
+    "returncode": 0,
+    "stdout": "{\n  \"resident\": \"Synthetic E2E Resident\",\n  \"state\": \"SUMMARY_DRAFT\",\n  \"from\": \"INGESTED\",\n  \"forced\": false\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data state set --resident Synthetic E2E Resident --to SUMMARY_VERIFIED",
+    "returncode": 0,
+    "stdout": "{\n  \"resident\": \"Synthetic E2E Resident\",\n  \"state\": \"SUMMARY_VERIFIED\",\n  \"from\": \"SUMMARY_DRAFT\",\n  \"forced\": false\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data state set --resident Synthetic E2E Resident --to CONTROLLED_SECOND_REVIEW",
+    "returncode": 0,
+    "stdout": "{\n  \"resident\": \"Synthetic E2E Resident\",\n  \"state\": \"CONTROLLED_SECOND_REVIEW\",\n  \"from\": \"SUMMARY_VERIFIED\",\n  \"forced\": false\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data audit add --resident Synthetic E2E Resident --gate controlled_second_review --approver Care Staff --second-approver sonnet-independent-review --item Lorazepam controlled-medication rows --decision approved --model-version synthetic-e2e --skill-version medication-record@synthetic-e2e --notes Independent second AI read matched dose/unit/frequency/route.",
+    "returncode": 0,
+    "stdout": "{\n  \"ok\": true,\n  \"audit\": {\n    \"gate\": \"controlled_second_review\",\n    \"resident\": \"Synthetic E2E Resident\",\n    \"approver\": \"Care Staff\",\n    \"second_approver\": \"sonnet-independent-review\",\n    \"date\": \"2026-06-15\",\n    \"recorded_at\": \"2026-06-15T04:03:07Z\",\n    \"model_version\": \"synthetic-e2e\",\n    \"skill_version\": \"medication-record@synthetic-e2e\",\n    \"approved_item\": \"Lorazepam controlled-medication rows\",\n    \"file_link\": \"\",\n    \"decision\": \"approved\",\n    \"notes\": \"Independent second AI read matched dose/unit/frequency/route.\"\n  }\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data audit add --resident Synthetic E2E Resident --gate summary_approval --approver Care Staff --item Synthetic E2E Medication Dosage Summary --decision approved --file-link /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/summary.md --model-version synthetic-e2e --skill-version medication-record@synthetic-e2e --notes Allergies confirmed No Known Allergies; Sertraline AM confirmed; Omeprazole remains pending discontinuation for doctor confirmation.",
+    "returncode": 0,
+    "stdout": "{\n  \"ok\": true,\n  \"audit\": {\n    \"gate\": \"summary_approval\",\n    \"resident\": \"Synthetic E2E Resident\",\n    \"approver\": \"Care Staff\",\n    \"second_approver\": \"\",\n    \"date\": \"2026-06-15\",\n    \"recorded_at\": \"2026-06-15T04:03:07Z\",\n    \"model_version\": \"synthetic-e2e\",\n    \"skill_version\": \"medication-record@synthetic-e2e\",\n    \"approved_item\": \"Synthetic E2E Medication Dosage Summary\",\n    \"file_link\": \"/Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/summary.md\",\n    \"decision\": \"approved\",\n    \"notes\": \"Allergies confirmed No Known Allergies; Sertraline AM confirmed; Omeprazole remains pending discontinuation for doctor confirmation.\"\n  }\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data graph confirm-slot --resident Synthetic E2E Resident --medication Sertraline 50 mg --slot AM --confirmed-by Care Staff --source-sig Take 1 tablet by mouth daily.",
+    "returncode": 0,
+    "stdout": "{\n  \"key\": \"sertraline-50-mg\",\n  \"confirmed_slot\": {\n    \"medication\": \"Sertraline 50 mg\",\n    \"slot\": \"AM\",\n    \"confirmed_by\": \"Care Staff\",\n    \"date\": \"2026-06-15\",\n    \"source_sig\": \"Take 1 tablet by mouth daily.\",\n    \"notes\": \"\",\n    \"recorded_at\": \"2026-06-15T04:03:07Z\",\n    \"history\": []\n  }\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data state set --resident Synthetic E2E Resident --to SUMMARY_APPROVED",
+    "returncode": 0,
+    "stdout": "{\n  \"resident\": \"Synthetic E2E Resident\",\n  \"state\": \"SUMMARY_APPROVED\",\n  \"from\": \"CONTROLLED_SECOND_REVIEW\",\n  \"forced\": false\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data state set --resident Synthetic E2E Resident --to FAXDOC_DRAFT",
+    "returncode": 0,
+    "stdout": "{\n  \"resident\": \"Synthetic E2E Resident\",\n  \"state\": \"FAXDOC_DRAFT\",\n  \"from\": \"SUMMARY_APPROVED\",\n  \"forced\": false\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data state set --resident Synthetic E2E Resident --to FAXDOC_VERIFIED",
+    "returncode": 0,
+    "stdout": "{\n  \"resident\": \"Synthetic E2E Resident\",\n  \"state\": \"FAXDOC_VERIFIED\",\n  \"from\": \"FAXDOC_DRAFT\",\n  \"forced\": false\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data audit add --resident Synthetic E2E Resident --gate faxdoc_approval --approver Care Staff --item Synthetic E2E fax-ready doctor letter --decision approved --file-link /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/fax-letter.md --model-version synthetic-e2e --skill-version medication-record@synthetic-e2e --notes Doctor/fax fields confirmed in synthetic test. Human sends fax.",
+    "returncode": 0,
+    "stdout": "{\n  \"ok\": true,\n  \"audit\": {\n    \"gate\": \"faxdoc_approval\",\n    \"resident\": \"Synthetic E2E Resident\",\n    \"approver\": \"Care Staff\",\n    \"second_approver\": \"\",\n    \"date\": \"2026-06-15\",\n    \"recorded_at\": \"2026-06-15T04:03:07Z\",\n    \"model_version\": \"synthetic-e2e\",\n    \"skill_version\": \"medication-record@synthetic-e2e\",\n    \"approved_item\": \"Synthetic E2E fax-ready doctor letter\",\n    \"file_link\": \"/Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/fax-letter.md\",\n    \"decision\": \"approved\",\n    \"notes\": \"Doctor/fax fields confirmed in synthetic test. Human sends fax.\"\n  }\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data state set --resident Synthetic E2E Resident --to FAXDOC_APPROVED",
+    "returncode": 0,
+    "stdout": "{\n  \"resident\": \"Synthetic E2E Resident\",\n  \"state\": \"FAXDOC_APPROVED\",\n  \"from\": \"FAXDOC_VERIFIED\",\n  \"forced\": false\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data state set --resident Synthetic E2E Resident --to HUMAN_SENDS_FAX --note Synthetic evidence: human sends fax; AI did not send externally.",
+    "returncode": 0,
+    "stdout": "{\n  \"resident\": \"Synthetic E2E Resident\",\n  \"state\": \"HUMAN_SENDS_FAX\",\n  \"from\": \"FAXDOC_APPROVED\",\n  \"forced\": false\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data graph upsert-resident --name Synthetic E2E Resident --dob 1/15/1942 --mrn SYN-E2E --allergies No Known Allergies",
+    "returncode": 0,
+    "stdout": "{\n  \"name\": \"Synthetic E2E Resident\",\n  \"dob\": \"1/15/1942\",\n  \"mrn\": \"SYN-E2E\",\n  \"allergies\": \"No Known Allergies\",\n  \"status\": \"current\",\n  \"versions\": [],\n  \"correspondence\": [],\n  \"changelog\": [\n    {\n      \"date\": \"2026-06-15\",\n      \"kind\": \"confirmed_slot\",\n      \"summary\": \"Sertraline 50 mg: AM confirmed by Care Staff\"\n    }\n  ],\n  \"confirmed_slots\": {\n    \"sertraline-50-mg\": {\n      \"medication\": \"Sertraline 50 mg\",\n      \"slot\": \"AM\",\n      \"confirmed_by\": \"Care Staff\",\n      \"date\": \"2026-06-15\",\n      \"source_sig\": \"Take 1 tablet by mouth daily.\",\n      \"notes\": \"\",\n      \"recorded_at\": \"2026-06-15T04:03:07Z\",\n      \"history\": []\n    }\n  }\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data graph add-version --resident Synthetic E2E Resident --file /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/summary.md --approver Care Staff --diff Synthetic E2E summary approved.",
+    "returncode": 0,
+    "stdout": "{\n  \"date\": \"2026-06-15\",\n  \"file\": \"/Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/summary.md\",\n  \"approver\": \"Care Staff\",\n  \"diff\": \"Synthetic E2E summary approved.\",\n  \"recorded_at\": \"2026-06-15T04:03:08Z\"\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data graph add-correspondence --resident Synthetic E2E Resident --direction fax-out --doctor Dr. Synthetic --summary Synthetic doctor review request prepared for human faxing. --version synthetic-e2e",
+    "returncode": 0,
+    "stdout": "{\n  \"date\": \"2026-06-15\",\n  \"direction\": \"fax-out\",\n  \"doctor\": \"Dr. Synthetic\",\n  \"summary\": \"Synthetic doctor review request prepared for human faxing.\",\n  \"summary_version\": \"synthetic-e2e\",\n  \"recorded_at\": \"2026-06-15T04:03:08Z\"\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data state set --resident Synthetic E2E Resident --to PERSISTED",
+    "returncode": 0,
+    "stdout": "{\n  \"resident\": \"Synthetic E2E Resident\",\n  \"state\": \"PERSISTED\",\n  \"from\": \"HUMAN_SENDS_FAX\",\n  \"forced\": false\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data state set --resident Synthetic E2E Resident --to DONE",
+    "returncode": 0,
+    "stdout": "{\n  \"resident\": \"Synthetic E2E Resident\",\n  \"state\": \"DONE\",\n  \"from\": \"PERSISTED\",\n  \"forced\": false\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data state get --resident Synthetic E2E Resident",
+    "returncode": 0,
+    "stdout": "{\n  \"resident\": \"Synthetic E2E Resident\",\n  \"state\": \"DONE\",\n  \"history\": [\n    {\n      \"from\": \"INTAKE\",\n      \"to\": \"INGESTED\",\n      \"at\": \"2026-06-15T04:03:07Z\",\n      \"note\": \"\"\n    },\n    {\n      \"from\": \"INGESTED\",\n      \"to\": \"SUMMARY_DRAFT\",\n      \"at\": \"2026-06-15T04:03:07Z\",\n      \"note\": \"\"\n    },\n    {\n      \"from\": \"SUMMARY_DRAFT\",\n      \"to\": \"SUMMARY_VERIFIED\",\n      \"at\": \"2026-06-15T04:03:07Z\",\n      \"note\": \"\"\n    },\n    {\n      \"from\": \"SUMMARY_VERIFIED\",\n      \"to\": \"CONTROLLED_SECOND_REVIEW\",\n      \"at\": \"2026-06-15T04:03:07Z\",\n      \"note\": \"\"\n    },\n    {\n      \"from\": \"CONTROLLED_SECOND_REVIEW\",\n      \"to\": \"SUMMARY_APPROVED\",\n      \"at\": \"2026-06-15T04:03:07Z\",\n      \"note\": \"\"\n    },\n    {\n      \"from\": \"SUMMARY_APPROVED\",\n      \"to\": \"FAXDOC_DRAFT\",\n      \"at\": \"2026-06-15T04:03:07Z\",\n      \"note\": \"\"\n    },\n    {\n      \"from\": \"FAXDOC_DRAFT\",\n      \"to\": \"FAXDOC_VERIFIED\",\n      \"at\": \"2026-06-15T04:03:07Z\",\n      \"note\": \"\"\n    },\n    {\n      \"from\": \"FAXDOC_VERIFIED\",\n      \"to\": \"FAXDOC_APPROVED\",\n      \"at\": \"2026-06-15T04:03:08Z\",\n      \"note\": \"\"\n    },\n    {\n      \"from\": \"FAXDOC_APPROVED\",\n      \"to\": \"HUMAN_SENDS_FAX\",\n      \"at\": \"2026-06-15T04:03:08Z\",\n      \"note\": \"Synthetic evidence: human sends fax; AI did not send externally.\"\n    },\n    {\n      \"from\": \"HUMAN_SENDS_FAX\",\n      \"to\": \"PERSISTED\",\n      \"at\": \"2026-06-15T04:03:08Z\",\n      \"note\": \"\"\n    },\n    {\n      \"from\": \"PERSISTED\",\n      \"to\": \"DONE\",\n      \"at\": \"2026-06-15T04:03:08Z\",\n      \"note\": \"\"\n    }\n  ],\n  \"updated\": \"2026-06-15T04:03:08Z\"\n}",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data audit list --resident Synthetic E2E Resident",
+    "returncode": 0,
+    "stdout": "[\n  {\n    \"gate\": \"controlled_second_review\",\n    \"resident\": \"Synthetic E2E Resident\",\n    \"approver\": \"Care Staff\",\n    \"second_approver\": \"sonnet-independent-review\",\n    \"date\": \"2026-06-15\",\n    \"recorded_at\": \"2026-06-15T04:03:07Z\",\n    \"model_version\": \"synthetic-e2e\",\n    \"skill_version\": \"medication-record@synthetic-e2e\",\n    \"approved_item\": \"Lorazepam controlled-medication rows\",\n    \"file_link\": \"\",\n    \"decision\": \"approved\",\n    \"notes\": \"Independent second AI read matched dose/unit/frequency/route.\"\n  },\n  {\n    \"gate\": \"summary_approval\",\n    \"resident\": \"Synthetic E2E Resident\",\n    \"approver\": \"Care Staff\",\n    \"second_approver\": \"\",\n    \"date\": \"2026-06-15\",\n    \"recorded_at\": \"2026-06-15T04:03:07Z\",\n    \"model_version\": \"synthetic-e2e\",\n    \"skill_version\": \"medication-record@synthetic-e2e\",\n    \"approved_item\": \"Synthetic E2E Medication Dosage Summary\",\n    \"file_link\": \"/Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/summary.md\",\n    \"decision\": \"approved\",\n    \"notes\": \"Allergies confirmed No Known Allergies; Sertraline AM confirmed; Omeprazole remains pending discontinuation for doctor confirmation.\"\n  },\n  {\n    \"gate\": \"faxdoc_approval\",\n    \"resident\": \"Synthetic E2E Resident\",\n    \"approver\": \"Care Staff\",\n    \"second_approver\": \"\",\n    \"date\": \"2026-06-15\",\n    \"recorded_at\": \"2026-06-15T04:03:07Z\",\n    \"model_version\": \"synthetic-e2e\",\n    \"skill_version\": \"medication-record@synthetic-e2e\",\n    \"approved_item\": \"Synthetic E2E fax-ready doctor letter\",\n    \"file_link\": \"/Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/fax-letter.md\",\n    \"decision\": \"approved\",\n    \"notes\": \"Doctor/fax fields confirmed in synthetic test. Human sends fax.\"\n  }\n]",
+    "stderr": ""
+  },
+  {
+    "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/medrec.py --data-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/workflow-data graph show --resident Synthetic E2E Resident",
+    "returncode": 0,
+    "stdout": "{\n  \"name\": \"Synthetic E2E Resident\",\n  \"dob\": \"1/15/1942\",\n  \"mrn\": \"SYN-E2E\",\n  \"allergies\": \"No Known Allergies\",\n  \"status\": \"current\",\n  \"versions\": [\n    {\n      \"date\": \"2026-06-15\",\n      \"file\": \"/Users/kunsu/github/happyjourneyliving/medication-record/evals/e2e/synthetic-assisted-production/summary.md\",\n      \"approver\": \"Care Staff\",\n      \"diff\": \"Synthetic E2E summary approved.\",\n      \"recorded_at\": \"2026-06-15T04:03:08Z\"\n    }\n  ],\n  \"correspondence\": [\n    {\n      \"date\": \"2026-06-15\",\n      \"direction\": \"fax-out\",\n      \"doctor\": \"Dr. Synthetic\",\n      \"summary\": \"Synthetic doctor review request prepared for human faxing.\",\n      \"summary_version\": \"synthetic-e2e\",\n      \"recorded_at\": \"2026-06-15T04:03:08Z\"\n    }\n  ],\n  \"changelog\": [\n    {\n      \"date\": \"2026-06-15\",\n      \"kind\": \"confirmed_slot\",\n      \"summary\": \"Sertraline 50 mg: AM confirmed by Care Staff\"\n    },\n    {\n      \"date\": \"2026-06-15\",\n      \"kind\": \"version\",\n      \"summary\": \"Synthetic E2E summary approved.\"\n    },\n    {\n      \"date\": \"2026-06-15\",\n      \"kind\": \"correspondence\",\n      \"summary\": \"fax-out fax Dr. Synthetic: Synthetic doctor review request prepared for human faxing.\"\n    }\n  ],\n  \"confirmed_slots\": {\n    \"sertraline-50-mg\": {\n      \"medication\": \"Sertraline 50 mg\",\n      \"slot\": \"AM\",\n      \"confirmed_by\": \"Care Staff\",\n      \"date\": \"2026-06-15\",\n      \"source_sig\": \"Take 1 tablet by mouth daily.\",\n      \"notes\": \"\",\n      \"recorded_at\": \"2026-06-15T04:03:07Z\",\n      \"history\": []\n    }\n  }\n}",
+    "stderr": ""
+  }
+]

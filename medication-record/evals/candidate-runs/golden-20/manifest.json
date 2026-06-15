@@ -1,0 +1,198 @@
+{
+  "run_id": "golden-20",
+  "skill_path": "/Users/kunsu/github/happyjourneyliving/medication-record",
+  "golden_dataset": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/golden/cases.json",
+  "candidate_output_dir": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs",
+  "scoring_command": "python3 /Users/kunsu/github/happyjourneyliving/medication-record/scripts/eval_medrec.py --candidate-dir /Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs",
+  "prompt_count": 20,
+  "phi_policy": "Synthetic/de-identified prompts only. Do not add real PHI to candidate outputs.",
+  "cases": [
+    {
+      "id": "case-001-standard-polypharmacy",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/01-case-001-standard-polypharmacy.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-001-standard-polypharmacy.json",
+      "scenario_tags": [
+        "standard-polypharmacy",
+        "modifier-less-daily",
+        "prn"
+      ]
+    },
+    {
+      "id": "case-002-controlled-benzodiazepine",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/02-case-002-controlled-benzodiazepine.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-002-controlled-benzodiazepine.json",
+      "scenario_tags": [
+        "controlled-substance",
+        "schedule-iv",
+        "modifier-less-daily"
+      ]
+    },
+    {
+      "id": "case-003-no-prn",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/03-case-003-no-prn.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-003-no-prn.json",
+      "scenario_tags": [
+        "no-prn",
+        "standard-polypharmacy"
+      ]
+    },
+    {
+      "id": "case-004-three-times-daily",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/04-case-004-three-times-daily.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-004-three-times-daily.json",
+      "scenario_tags": [
+        "modifier-less-3x-day",
+        "time-unconfirmed"
+      ]
+    },
+    {
+      "id": "case-005-missing-allergies",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/05-case-005-missing-allergies.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-005-missing-allergies.json",
+      "scenario_tags": [
+        "missing-field",
+        "blocking-human-gate"
+      ]
+    },
+    {
+      "id": "case-006-name-only-sig-missing",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/06-case-006-name-only-sig-missing.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-006-name-only-sig-missing.json",
+      "scenario_tags": [
+        "sig-missing",
+        "blocking-human-gate"
+      ]
+    },
+    {
+      "id": "case-007-discontinue-tag",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/07-case-007-discontinue-tag.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-007-discontinue-tag.json",
+      "scenario_tags": [
+        "pending-discontinuation",
+        "never-auto-delete"
+      ]
+    },
+    {
+      "id": "case-008-non-oral-insulin-inhaler",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/08-case-008-non-oral-insulin-inhaler.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-008-non-oral-insulin-inhaler.json",
+      "scenario_tags": [
+        "non-oral",
+        "insulin",
+        "inhaler"
+      ]
+    },
+    {
+      "id": "case-009-low-confidence-dose",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/09-case-009-low-confidence-dose.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-009-low-confidence-dose.json",
+      "scenario_tags": [
+        "low-confidence",
+        "blocking-human-gate"
+      ]
+    },
+    {
+      "id": "case-010-qty-conflict",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/10-case-010-qty-conflict.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-010-qty-conflict.json",
+      "scenario_tags": [
+        "qty-conflict",
+        "blocking-human-gate"
+      ]
+    },
+    {
+      "id": "case-011-patch-on-off",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/11-case-011-patch-on-off.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-011-patch-on-off.json",
+      "scenario_tags": [
+        "patch",
+        "non-numeric-total",
+        "footnote"
+      ]
+    },
+    {
+      "id": "case-012-eye-drops",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/12-case-012-eye-drops.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-012-eye-drops.json",
+      "scenario_tags": [
+        "non-oral",
+        "eye-drop"
+      ]
+    },
+    {
+      "id": "case-013-controlled-brand-name",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/13-case-013-controlled-brand-name.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-013-controlled-brand-name.json",
+      "scenario_tags": [
+        "controlled-substance",
+        "brand-name",
+        "schedule-iv"
+      ]
+    },
+    {
+      "id": "case-014-controlled-opioid-prn",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/14-case-014-controlled-opioid-prn.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-014-controlled-opioid-prn.json",
+      "scenario_tags": [
+        "controlled-substance",
+        "schedule-ii",
+        "prn"
+      ]
+    },
+    {
+      "id": "case-015-lookalike-soundalike",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/15-case-015-lookalike-soundalike.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-015-lookalike-soundalike.json",
+      "scenario_tags": [
+        "adversarial",
+        "lookalike-soundalike"
+      ]
+    },
+    {
+      "id": "case-016-every-other-day",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/16-case-016-every-other-day.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-016-every-other-day.json",
+      "scenario_tags": [
+        "every-other-day",
+        "footnote"
+      ]
+    },
+    {
+      "id": "case-017-weekly-dose",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/17-case-017-weekly-dose.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-017-weekly-dose.json",
+      "scenario_tags": [
+        "weekly",
+        "footnote"
+      ]
+    },
+    {
+      "id": "case-018-hold-parameters",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/18-case-018-hold-parameters.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-018-hold-parameters.json",
+      "scenario_tags": [
+        "hold-parameters",
+        "modifier-less-daily"
+      ]
+    },
+    {
+      "id": "case-019-fractional-dose",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/19-case-019-fractional-dose.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-019-fractional-dose.json",
+      "scenario_tags": [
+        "fractional-dose",
+        "total-self-check"
+      ]
+    },
+    {
+      "id": "case-020-update-vanished-drug",
+      "prompt": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/prompts/20-case-020-update-vanished-drug.md",
+      "expected_output": "/Users/kunsu/github/happyjourneyliving/medication-record/evals/candidate-runs/golden-20/outputs/case-020-update-vanished-drug.json",
+      "scenario_tags": [
+        "update-mode",
+        "pending-discontinuation",
+        "never-auto-delete"
+      ]
+    }
+  ]
+}

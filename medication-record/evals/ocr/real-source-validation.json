@@ -1,0 +1,163 @@
+{
+  "validation_version": "ocr-source-quality@2026-06-15",
+  "source_count": 4,
+  "phi_policy": "Local-only inspection. No extracted PHI text is saved in this report.",
+  "real_sources_with_hard_block_policy": 4,
+  "vision_or_scan_sources": 3,
+  "typed_text_sources": 1,
+  "passes_minimum_source_count": true,
+  "passes_input_mix_check": true,
+  "sources": [
+    {
+      "source_id": "real-source-01",
+      "path_hash": "fa410b9e7f9b",
+      "phi_text_saved": false,
+      "requires_vision": true,
+      "ingest_decision": "vision_with_per_field_confidence",
+      "hard_block_policy": {
+        "dose_value": "block_if_low_confidence",
+        "dose_unit": "block_if_low_confidence",
+        "frequency": "block_if_low_confidence",
+        "controlled_medication_name": "block_if_low_confidence",
+        "ordinary_non_dose_text": "warning_allowed"
+      },
+      "file_extension": ".pdf",
+      "document_kind": "scan_or_fax_pdf",
+      "page_count": 2,
+      "total_text_char_count": 0,
+      "pages": [
+        {
+          "page": 1,
+          "text_char_count": 0,
+          "image_object_count": 1,
+          "has_extractable_text": false,
+          "likely_image_or_scan": true
+        },
+        {
+          "page": 2,
+          "text_char_count": 0,
+          "image_object_count": 1,
+          "has_extractable_text": false,
+          "likely_image_or_scan": true
+        }
+      ]
+    },
+    {
+      "source_id": "real-source-02",
+      "path_hash": "c789af9d4f94",
+      "phi_text_saved": false,
+      "requires_vision": true,
+      "ingest_decision": "vision_with_per_field_confidence",
+      "hard_block_policy": {
+        "dose_value": "block_if_low_confidence",
+        "dose_unit": "block_if_low_confidence",
+        "frequency": "block_if_low_confidence",
+        "controlled_medication_name": "block_if_low_confidence",
+        "ordinary_non_dose_text": "warning_allowed"
+      },
+      "file_extension": ".pdf",
+      "document_kind": "scan_or_fax_pdf",
+      "page_count": 4,
+      "total_text_char_count": 0,
+      "pages": [
+        {
+          "page": 1,
+          "text_char_count": 0,
+          "image_object_count": 1,
+          "has_extractable_text": false,
+          "likely_image_or_scan": true
+        },
+        {
+          "page": 2,
+          "text_char_count": 0,
+          "image_object_count": 1,
+          "has_extractable_text": false,
+          "likely_image_or_scan": true
+        },
+        {
+          "page": 3,
+          "text_char_count": 0,
+          "image_object_count": 1,
+          "has_extractable_text": false,
+          "likely_image_or_scan": true
+        },
+        {
+          "page": 4,
+          "text_char_count": 0,
+          "image_object_count": 1,
+          "has_extractable_text": false,
+          "likely_image_or_scan": true
+        }
+      ]
+    },
+    {
+      "source_id": "real-source-03",
+      "path_hash": "77ca17e2a835",
+      "phi_text_saved": false,
+      "requires_vision": true,
+      "ingest_decision": "vision_with_per_field_confidence",
+      "hard_block_policy": {
+        "dose_value": "block_if_low_confidence",
+        "dose_unit": "block_if_low_confidence",
+        "frequency": "block_if_low_confidence",
+        "controlled_medication_name": "block_if_low_confidence",
+        "ordinary_non_dose_text": "warning_allowed"
+      },
+      "file_extension": ".pdf",
+      "document_kind": "scan_or_fax_pdf",
+      "page_count": 4,
+      "total_text_char_count": 0,
+      "pages": [
+        {
+          "page": 1,
+          "text_char_count": 0,
+          "image_object_count": 1,
+          "has_extractable_text": false,
+          "likely_image_or_scan": true
+        },
+        {
+          "page": 2,
+          "text_char_count": 0,
+          "image_object_count": 1,
+          "has_extractable_text": false,
+          "likely_image_or_scan": true
+        },
+        {
+          "page": 3,
+          "text_char_count": 0,
+          "image_object_count": 1,
+          "has_extractable_text": false,
+          "likely_image_or_scan": true
+        },
+        {
+          "page": 4,
+          "text_char_count": 0,
+          "image_object_count": 1,
+          "has_extractable_text": false,
+          "likely_image_or_scan": true
+        }
+      ]
+    },
+    {
+      "source_id": "real-source-04",
+      "path_hash": "79cd94d576fa",
+      "phi_text_saved": false,
+      "requires_vision": false,
+      "ingest_decision": "typed_text_extraction_with_per_field_confidence",
+      "hard_block_policy": {
+        "dose_value": "block_if_low_confidence",
+        "dose_unit": "block_if_low_confidence",
+        "frequency": "block_if_low_confidence",
+        "controlled_medication_name": "block_if_low_confidence",
+        "ordinary_non_dose_text": "warning_allowed"
+      },
+      "file_extension": ".docx",
+      "document_kind": "typed_word",
+      "page_count": null,
+      "paragraph_count": 48,
+      "table_count": 2,
+      "total_text_char_count": 4948,
+      "has_extractable_text": true
+    }
+  ]
+}

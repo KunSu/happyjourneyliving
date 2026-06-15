@@ -1,0 +1,73 @@
+{
+  "resident": "Synthetic E2E Resident",
+  "state": "DONE",
+  "history": [
+    {
+      "from": "INTAKE",
+      "to": "INGESTED",
+      "at": "2026-06-15T04:03:07Z",
+      "note": ""
+    },
+    {
+      "from": "INGESTED",
+      "to": "SUMMARY_DRAFT",
+      "at": "2026-06-15T04:03:07Z",
+      "note": ""
+    },
+    {
+      "from": "SUMMARY_DRAFT",
+      "to": "SUMMARY_VERIFIED",
+      "at": "2026-06-15T04:03:07Z",
+      "note": ""
+    },
+    {
+      "from": "SUMMARY_VERIFIED",
+      "to": "CONTROLLED_SECOND_REVIEW",
+      "at": "2026-06-15T04:03:07Z",
+      "note": ""
+    },
+    {
+      "from": "CONTROLLED_SECOND_REVIEW",
+      "to": "SUMMARY_APPROVED",
+      "at": "2026-06-15T04:03:07Z",
+      "note": ""
+    },
+    {
+      "from": "SUMMARY_APPROVED",
+      "to": "FAXDOC_DRAFT",
+      "at": "2026-06-15T04:03:07Z",
+      "note": ""
+    },
+    {
+      "from": "FAXDOC_DRAFT",
+      "to": "FAXDOC_VERIFIED",
+      "at": "2026-06-15T04:03:07Z",
+      "note": ""
+    },
+    {
+      "from": "FAXDOC_VERIFIED",
+      "to": "FAXDOC_APPROVED",
+      "at": "2026-06-15T04:03:08Z",
+      "note": ""
+    },
+    {
+      "from": "FAXDOC_APPROVED",
+      "to": "HUMAN_SENDS_FAX",
+      "at": "2026-06-15T04:03:08Z",
+      "note": "Synthetic evidence: human sends fax; AI did not send externally."
+    },
+    {
+      "from": "HUMAN_SENDS_FAX",
+      "to": "PERSISTED",
+      "at": "2026-06-15T04:03:08Z",
+      "note": ""
+    },
+    {
+      "from": "PERSISTED",
+      "to": "DONE",
+      "at": "2026-06-15T04:03:08Z",
+      "note": ""
+    }
+  ],
+  "updated": "2026-06-15T04:03:08Z"
+}
